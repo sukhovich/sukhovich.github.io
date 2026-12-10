@@ -16,10 +16,11 @@
        ========================================================================== */
     :root {
       --paper: #F5F2EC;
-      --paper-alt: #EDE8DF;
-      --rule: #D8D1C5;
+      --paper-light: #FAF8F4;
+      --paper-alt: #EAE4DA;
+      --rule: #CFC7B9;
       --ink: #181C20;
-      --ink-soft: #5E5A53;
+      --ink-soft: #56524B;
       --bronze: #8A6A42;
 
       --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -419,17 +420,74 @@
     }
 
     /* ==========================================================================
-       КНИЖНАЯ ДВУХКОЛОНОЧНАЯ СЕКЦИЯ (ЛЕВОЕ ПОЛЕ + ПРАВЫЙ СПИСОК)
+       РАЗДЕЛЫ С ЧЁТКИМ РАЗГРАНИЧЕНИЕМ (ЧЕРЕДОВАНИЕ ФОНОВ + ШАПКА ГЛАВЫ)
        ========================================================================== */
     .editorial-section {
-      padding: 64px 0;
+      padding: 64px 0 76px;
       border-bottom: 1px solid var(--rule);
     }
 
     @media (min-width: 960px) {
       .editorial-section {
-        padding: 88px 0;
+        padding: 84px 0 96px;
       }
+    }
+
+    .section--light {
+      background-color: var(--paper-light);
+    }
+
+    .section--stone {
+      background-color: var(--paper-alt);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    @media (min-width: 860px) {
+      .chapter-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+      }
+    }
+
+    .chapter-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .chapter-num {
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 500;
+      color: var(--bronze);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 3.8vw, 48px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 48ch;
     }
 
     .editorial-grid {
@@ -440,38 +498,10 @@
 
     @media (min-width: 920px) {
       .editorial-grid {
-        grid-template-columns: 310px minmax(0, 1fr);
-        gap: 64px;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: 56px;
         align-items: start;
       }
-    }
-
-    .section-rail {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @media (min-width: 920px) {
-      .section-rail {
-        position: sticky;
-        top: 108px;
-      }
-    }
-
-    .section-title {
-      font-family: var(--serif);
-      font-size: clamp(34px, 3.6vw, 46px);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .section-intro {
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink-soft);
     }
 
     /* ==========================================================================
@@ -480,7 +510,6 @@
     .catalog {
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--ink);
     }
 
     .catalog-item {
@@ -493,21 +522,22 @@
 
     @media (min-width: 680px) {
       .catalog-item {
-        grid-template-columns: minmax(0, 1fr) 172px;
-        gap: 32px;
+        grid-template-columns: minmax(0, 1fr) 190px;
+        gap: 36px;
         align-items: baseline;
       }
     }
 
     .catalog-item--featured {
       background-color: var(--paper-alt);
-      padding: 28px 24px;
-      margin: 0 -24px;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--bronze);
+      padding: 28px 32px;
+      margin-bottom: 8px;
     }
 
     @media (max-width: 767px) {
       .catalog-item--featured {
-        margin: 0 -20px;
         padding: 24px 20px;
       }
     }
@@ -575,23 +605,30 @@
        ПОРЯДОК РАБОТЫ И ОПЛАТЫ (54-ФЗ)
        ========================================================================== */
     .steps {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
     }
 
     .step {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr);
-      gap: 20px;
-      align-items: baseline;
+      padding: 28px;
+      background-color: var(--paper-light);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .step-num {
       font-family: var(--serif);
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 500;
       line-height: 1;
       color: var(--bronze);
@@ -599,35 +636,35 @@
 
     .step-title {
       font-size: 18px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .step-text {
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--ink-soft);
-      max-width: 58ch;
     }
 
     .payment-notes {
-      margin-top: 32px;
+      margin-top: 28px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 16px;
     }
 
     @media (min-width: 640px) {
       .payment-notes {
         grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
+        gap: 20px;
       }
     }
 
     .payment-note {
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
+      padding: 20px 24px;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
     }
 
     .payment-note-title {
@@ -650,9 +687,9 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--rule);
-      margin-top: 8px;
+      padding: 28px;
+      background-color: var(--ink);
+      color: var(--paper);
     }
 
     .contact-group {
@@ -663,42 +700,76 @@
 
     .contact-label {
       font-size: 13px;
-      color: var(--ink-soft);
+      color: rgba(245, 242, 236, 0.65);
     }
 
     .contact-value {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 500;
-      color: var(--ink);
-      transition: color 180ms var(--ease);
+      color: var(--paper);
+      transition: opacity 180ms var(--ease);
     }
 
     a.contact-value:hover {
-      color: var(--bronze);
+      opacity: 0.8;
     }
 
     .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      padding-top: 4px;
+      padding-top: 8px;
+    }
+
+    .btn-on-dark-primary {
+      background-color: var(--paper);
+      border-color: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .btn-on-dark-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-on-dark-outline {
+      background-color: transparent;
+      border-color: rgba(245, 242, 236, 0.32);
+      color: var(--paper);
+    }
+
+    .btn-on-dark-outline:hover {
+      border-color: var(--paper);
     }
 
     .contact-consent-note {
       font-size: 13px;
       line-height: 1.55;
-      color: var(--ink-soft);
+      color: rgba(245, 242, 236, 0.72);
+      padding-top: 8px;
+      border-top: 1px solid rgba(245, 242, 236, 0.14);
     }
 
     .inline-legal-btn {
-      color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+      color: var(--paper);
+      border-bottom: 1px solid rgba(245, 242, 236, 0.45);
+      transition: border-color 160ms var(--ease);
     }
 
     .inline-legal-btn:hover {
-      color: var(--bronze);
-      border-bottom-color: var(--bronze);
+      border-bottom-color: var(--paper);
+    }
+
+    .req-panel {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .req-panel {
+        padding: 32px;
+      }
     }
 
     /* Таблица реквизитов */
@@ -782,8 +853,9 @@
        ПОДВАЛ (FOOTER)
        ========================================================================== */
     .site-footer {
-      padding: 36px 0 48px;
-      background-color: var(--paper);
+      padding: 40px 0 48px;
+      background-color: var(--ink);
+      color: var(--paper);
     }
 
     .footer-inner {
@@ -805,11 +877,11 @@
       flex-direction: column;
       gap: 4px;
       font-size: 14px;
-      color: var(--ink-soft);
+      color: rgba(245, 242, 236, 0.72);
     }
 
     .footer-legal strong {
-      color: var(--ink);
+      color: var(--paper);
       font-weight: 500;
     }
 
@@ -821,16 +893,16 @@
 
     .doc-link {
       font-size: 14px;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--rule);
+      color: rgba(245, 242, 236, 0.85);
+      border-bottom: 1px solid rgba(245, 242, 236, 0.32);
       padding-bottom: 2px;
       text-align: left;
       transition: color 180ms var(--ease), border-color 180ms var(--ease);
     }
 
     .doc-link:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
+      color: var(--paper);
+      border-bottom-color: var(--paper);
     }
 
     /* ==========================================================================
@@ -1137,19 +1209,21 @@
     </section>
 
     <!-- ======================================================================
-         УСЛУГИ И УСЛОВИЯ
+         РАЗДЕЛ 01: УСЛУГИ И УСЛОВИЯ
          ====================================================================== -->
-    <section class="editorial-section" id="services">
-      <div class="container editorial-grid">
-        <div class="section-rail">
-          <h2 class="section-title">Услуги и условия</h2>
+    <section class="editorial-section section--light" id="services">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-title-group">
+            <span class="chapter-num tabular">01</span>
+            <h2 class="section-title">Услуги и условия</h2>
+          </div>
           <p class="section-intro">
             Подбор новостроек — бесплатно для покупателя. По вторичному рынку, консультациям и сопровождению стоимость фиксируется в договоре до начала работы.
           </p>
         </div>
 
-        <div>
-          <div class="catalog">
+        <div class="catalog">
             <article class="catalog-item catalog-item--featured">
               <div>
                 <h3 class="catalog-title">Подбор квартир от надёжных застройщиков СПб и ЛО</h3>
@@ -1219,17 +1293,19 @@
           <p class="pricing-footnote">
             <strong>Порядок формирования стоимости:</strong> подбор новостроек — <strong>0 ₽</strong>. Стоимость консультации, юридического сопровождения и сделок на вторичном рынке согласовывается до старта и закрепляется в договоре без скрытых доплат.
           </p>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         ПОРЯДОК РАБОТЫ И ОПЛАТЫ (54-ФЗ)
+         РАЗДЕЛ 02: ПОРЯДОК РАБОТЫ И ОПЛАТЫ (54-ФЗ)
          ====================================================================== -->
-    <section class="editorial-section" id="payment">
-      <div class="container editorial-grid">
-        <div class="section-rail">
-          <h2 class="section-title">Порядок работы и оплаты</h2>
+    <section class="editorial-section section--stone" id="payment">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-title-group">
+            <span class="chapter-num tabular">02</span>
+            <h2 class="section-title">Порядок работы и оплаты</h2>
+          </div>
           <p class="section-intro">
             Официальные расчёты через ИП Сухович И.В. с применением облачной онлайн-кассы в соответствии с 54-ФЗ.
           </p>
@@ -1297,16 +1373,21 @@
     </section>
 
     <!-- ======================================================================
-         КОНТАКТЫ И РЕКВИЗИТЫ
+         РАЗДЕЛ 03: КОНТАКТЫ И РЕКВИЗИТЫ
          ====================================================================== -->
-    <section class="editorial-section" id="contacts">
-      <div class="container editorial-grid">
-        <div class="section-rail">
-          <h2 class="section-title">Контакты и реквизиты</h2>
+    <section class="editorial-section section--light" id="contacts">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-title-group">
+            <span class="chapter-num tabular">03</span>
+            <h2 class="section-title">Контакты и реквизиты</h2>
+          </div>
           <p class="section-intro">
             Свяжитесь по телефону, электронной почте или в мессенджере для предварительной консультации.
           </p>
+        </div>
 
+        <div class="editorial-grid">
           <div class="contacts-direct">
             <div class="contact-group">
               <span class="contact-label">Телефон и MAX</span>
@@ -1324,8 +1405,8 @@
             </div>
 
             <div class="contact-actions">
-              <a href="https://m.vk.ru/id33004270" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">Написать в VK</a>
-              <a href="https://web.max.ru/382099096" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Написать в MAX</a>
+              <a href="https://m.vk.ru/id33004270" class="btn btn-on-dark-primary btn-sm" target="_blank" rel="noopener noreferrer">Написать в VK</a>
+              <a href="https://web.max.ru/382099096" class="btn btn-on-dark-outline btn-sm" target="_blank" rel="noopener noreferrer">Написать в MAX</a>
             </div>
 
             <p class="contact-consent-note">
@@ -1335,15 +1416,14 @@
               <button type="button" class="inline-legal-btn" data-modal-open="modal-offer">Публичной оферты</button>.
             </p>
           </div>
-        </div>
 
-        <div>
-          <div class="req-header">
-            <h3 class="req-heading">Реквизиты ИП</h3>
-            <button type="button" class="btn btn-outline btn-sm" id="copyAllBtn">
-              <span id="copyAllLabel">Скопировать реквизиты</span>
-            </button>
-          </div>
+          <div class="req-panel">
+            <div class="req-header">
+              <h3 class="req-heading">Реквизиты ИП</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="copyAllBtn">
+                <span id="copyAllLabel">Скопировать реквизиты</span>
+              </button>
+            </div>
 
           <div class="req-list" role="list">
             <button type="button" class="req-row" data-copy="ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ СУХОВИЧ ИРИНА ВИКТОРОВНА" role="listitem">
@@ -1394,6 +1474,7 @@
           </div>
 
           <p class="req-footnote">Нажмите на любую строку, чтобы скопировать отдельное поле.</p>
+          </div>
         </div>
       </div>
     </section>
