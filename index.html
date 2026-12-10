@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ирина Сухович — Эксперт по недвижимости в Санкт-Петербурге и ЛО</title>
+  <meta name="description" content="ИП Сухович Ирина Викторовна. 23 года практики на рынке недвижимости Санкт-Петербурга и Ленинградской области. Вторичный рынок, юридическое сопровождение, подбор новостроек без комиссии (0%), расселение, ипотека и субсидии. Договор и электронный чек по 54-ФЗ.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ПАЛИТРА: ПЕТЕРБУРГСКИЙ ИЗВЕСТНЯК, ГРАФИТ И СОСТАРЕННАЯ БРОНЗА
+       ========================================================================== */
+    :root {
+      --paper: #F5F2EC;
+      --paper-alt: #EDE8DF;
+      --rule: #D8D1C5;
+      --ink: #181C20;
+      --ink-soft: #5E5A53;
+      --bronze: #8A6A42;
+
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1320px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, figure {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--bronze);
+      outline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+    }
+
+    /* ==========================================================================
+       КНОПКИ И ССЫЛКИ
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 26px;
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), opacity 180ms var(--ease);
+    }
+
+    .btn-dark {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-dark:hover {
+      background-color: #2B3137;
+      border-color: #2B3137;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--rule);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-sm {
+      height: 40px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .text-link:hover {
+      color: var(--bronze);
+      border-bottom-color: var(--bronze);
+    }
+
+    /* ==========================================================================
+       ШАПКА (HEADER)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(245, 242, 236, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.25;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-nav a {
+      font-size: 15px;
+      color: var(--ink-soft);
+      transition: color 180ms var(--ease);
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-messengers {
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .burger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--paper);
+      border-top: 1px solid var(--rule);
+      padding: 16px 20px 28px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .mobile-nav a {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .mobile-messengers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 900px) {
+      .header-nav,
+      .header-messengers {
+        display: flex;
+      }
+
+      .burger,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       ПЕРВЫЙ ЭКРАН (ЖУРНАЛЬНЫЙ РАЗВОРОТ)
+       ========================================================================== */
+    .hero {
+      padding: 36px 0 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 48px 0 60px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+        gap: 48px;
+        align-items: center;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-author {
+      font-size: 15px;
+      color: var(--bronze);
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(38px, 4.2vw, 56px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 20ch;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .hero-messengers {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Открытая полоса фактов на всю ширину под первым экраном */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 28px;
+      margin-top: 40px;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (max-width: 600px) {
+      .facts {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 28px;
+      }
+    }
+
+    .fact-num {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.2vw, 40px);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+
+    .fact-label {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    /* Правая колонка: горизонтальное фото */
+    .hero-media {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-photo-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--paper-alt);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding-top: 6px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ==========================================================================
+       КНИЖНАЯ ДВУХКОЛОНОЧНАЯ СЕКЦИЯ (ЛЕВОЕ ПОЛЕ + ПРАВЫЙ СПИСОК)
+       ========================================================================== */
+    .editorial-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 960px) {
+      .editorial-section {
+        padding: 88px 0;
+      }
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 920px) {
+      .editorial-grid {
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 64px;
+        align-items: start;
+      }
+    }
+
+    .section-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 920px) {
+      .section-rail {
+        position: sticky;
+        top: 108px;
+      }
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 3.6vw, 46px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* ==========================================================================
+       УСЛУГИ И УСЛОВИЯ (ОТКРЫТЫЙ РЕЕСТР)
+       ========================================================================== */
+    .catalog {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--ink);
+    }
+
+    .catalog-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .catalog-item {
+        grid-template-columns: minmax(0, 1fr) 172px;
+        gap: 32px;
+        align-items: baseline;
+      }
+    }
+
+    .catalog-item--featured {
+      background-color: var(--paper-alt);
+      padding: 28px 24px;
+      margin: 0 -24px;
+    }
+
+    @media (max-width: 767px) {
+      .catalog-item--featured {
+        margin: 0 -20px;
+        padding: 24px 20px;
+      }
+    }
+
+    .catalog-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .catalog-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 56ch;
+    }
+
+    .catalog-price {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 680px) {
+      .catalog-price {
+        text-align: right;
+      }
+    }
+
+    .price-main {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--bronze);
+    }
+
+    .price-main--free {
+      font-size: 36px;
+    }
+
+    .price-note {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .pricing-footnote {
+      margin-top: 24px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+
+    .pricing-footnote strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       ПОРЯДОК РАБОТЫ И ОПЛАТЫ (54-ФЗ)
+       ========================================================================== */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--ink);
+    }
+
+    .step {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--bronze);
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-text {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+
+    .payment-notes {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .payment-notes {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .payment-note {
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .payment-note-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .payment-note-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    /* ==========================================================================
+       КОНТАКТЫ И РЕКВИЗИТЫ
+       ========================================================================== */
+    .contacts-direct {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      margin-top: 8px;
+    }
+
+    .contact-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .contact-value {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 180ms var(--ease);
+    }
+
+    a.contact-value:hover {
+      color: var(--bronze);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .contact-consent-note {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .inline-legal-btn {
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .inline-legal-btn:hover {
+      color: var(--bronze);
+      border-bottom-color: var(--bronze);
+    }
+
+    /* Таблица реквизитов */
+    .req-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .req-heading {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .req-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .req-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 14px 10px;
+      margin: 0 -10px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .req-row:hover {
+      background-color: var(--paper-alt);
+    }
+
+    @media (min-width: 600px) {
+      .req-row {
+        grid-template-columns: 176px minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: baseline;
+      }
+    }
+
+    .req-key {
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .req-val {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .req-hint {
+      display: none;
+      font-size: 13px;
+      color: var(--bronze);
+    }
+
+    @media (min-width: 600px) {
+      .req-row:hover .req-hint,
+      .req-row.is-copied .req-hint {
+        display: inline;
+      }
+    }
+
+    .req-footnote {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ==========================================================================
+       ПОДВАЛ (FOOTER)
+       ========================================================================== */
+    .site-footer {
+      padding: 36px 0 48px;
+      background-color: var(--paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .footer-legal strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .footer-docs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+    }
+
+    .doc-link {
+      font-size: 14px;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      text-align: left;
+      transition: color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .doc-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* ==========================================================================
+       МОДАЛЬНЫЕ ОКНА (ОФЕРТА И 152-ФЗ)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(24, 28, 32, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 740px;
+      max-height: 86vh;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--paper-alt);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .modal-body h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin-bottom: 10px;
+    }
+
+    .modal-body ul {
+      margin: 8px 0 12px 18px;
+      list-style: disc;
+    }
+
+    .modal-body li {
+      margin-bottom: 6px;
+    }
+
+    .modal-req {
+      margin-top: 12px;
+      padding: 16px 20px;
+      background-color: var(--paper-alt);
+      border: 1px solid var(--rule);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .modal-foot {
+      padding: 16px 24px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--paper-alt);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Плашка согласия на обработку ПД и cookie (152-ФЗ) */
+    .consent-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background-color: var(--ink);
+      color: var(--paper);
+      border-top: 1px solid rgba(245, 242, 236, 0.14);
+      padding: 18px 0;
+      display: none;
+    }
+
+    .consent-banner.is-visible {
+      display: block;
+    }
+
+    .consent-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 820px) {
+      .consent-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+    }
+
+    .consent-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(245, 242, 236, 0.86);
+      max-width: 78ch;
+    }
+
+    .consent-link {
+      color: var(--paper);
+      border-bottom: 1px solid rgba(245, 242, 236, 0.45);
+      transition: border-color 160ms var(--ease);
+    }
+
+    .consent-link:hover {
+      border-bottom-color: var(--paper);
+    }
+
+    .consent-accept {
+      flex-shrink: 0;
+      height: 42px;
+      padding: 0 22px;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .consent-accept:hover {
+      opacity: 0.9;
+    }
+
+    /* Уведомление о копировании */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      padding: 14px 20px;
+      background-color: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ШАПКА
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ирина Сухович — наверх">
+        <span class="brand-name">Ирина Сухович</span>
+        <span class="brand-sub">Эксперт по недвижимости • СПб и ЛО</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#payment">Порядок оплаты</a>
+        <a href="#contacts">Контакты и реквизиты</a>
+      </nav>
+
+      <div class="header-messengers">
+        <a href="https://m.vk.ru/id33004270" class="text-link" target="_blank" rel="noopener noreferrer">VK</a>
+        <a href="https://web.max.ru/382099096" class="text-link" target="_blank" rel="noopener noreferrer">MAX</a>
+      </div>
+
+      <button type="button" class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8"></line>
+          <line x1="4" y1="16" x2="20" y2="16"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-nav">
+        <a href="#services" class="mobile-link">Услуги</a>
+        <a href="#payment" class="mobile-link">Порядок оплаты</a>
+        <a href="#contacts" class="mobile-link">Контакты и реквизиты</a>
+      </div>
+      <div class="mobile-messengers">
+        <a href="https://m.vk.ru/id33004270" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Написать в VK</a>
+        <a href="https://web.max.ru/382099096" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Написать в MAX</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================================================================
+         ПЕРВЫЙ ЭКРАН
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-author">ИП Сухович Ирина Викторовна</div>
+
+            <h1 class="hero-title">
+              23 года в сделках с недвижимостью Петербурга и области
+            </h1>
+
+            <p class="hero-lead">
+              Покупка и продажа на вторичном рынке, бесплатный подбор квартир от надёжных застройщиков, расселение коммунальных квартир, сделки с ипотекой, субсидиями и полное юридическое сопровождение. Работаю лично по официальному договору с выдачей электронного чека.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contacts" class="btn btn-dark">Записаться на консультацию</a>
+              <div class="hero-messengers">
+                <a href="https://m.vk.ru/id33004270" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Написать в VK</a>
+                <a href="https://web.max.ru/382099096" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Написать в MAX</a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <div class="hero-photo-wrap">
+              <img src="irina-hero.jpg" alt="Ирина Викторовна Сухович — эксперт по недвижимости в Санкт-Петербурге и ЛО" class="hero-photo">
+            </div>
+            <figcaption class="hero-caption">
+              <span>Ирина Викторовна Сухович</span>
+              <span>Санкт-Петербург и ЛО</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="facts" aria-label="Ключевые показатели">
+          <div>
+            <div class="fact-num tabular">23 года</div>
+            <div class="fact-label">Безупречного стажа на рынке недвижимости с 2003 года</div>
+          </div>
+          <div>
+            <div class="fact-num">ИП</div>
+            <div class="fact-label">Официальный договор и электронный чек по 54-ФЗ</div>
+          </div>
+          <div>
+            <div class="fact-num">СПб и ЛО</div>
+            <div class="fact-label">Санкт-Петербург и Ленинградская область</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         УСЛУГИ И УСЛОВИЯ
+         ====================================================================== -->
+    <section class="editorial-section" id="services">
+      <div class="container editorial-grid">
+        <div class="section-rail">
+          <h2 class="section-title">Услуги и условия</h2>
+          <p class="section-intro">
+            Подбор новостроек — бесплатно для покупателя. По вторичному рынку, консультациям и сопровождению стоимость фиксируется в договоре до начала работы.
+          </p>
+        </div>
+
+        <div>
+          <div class="catalog">
+            <article class="catalog-item catalog-item--featured">
+              <div>
+                <h3 class="catalog-title">Подбор квартир от надёжных застройщиков СПб и ЛО</h3>
+                <p class="catalog-desc">
+                  Выбор жилых комплексов, планировок, сроков сдачи и условий покупки. Бронирование, проверка ДДУ и сопровождение сделки. Услуги оплачивает застройщик — стоимость квартиры полностью совпадает с его официальным прайсом.
+                </p>
+              </div>
+              <div class="catalog-price">
+                <span class="price-main price-main--free tabular">0 ₽</span>
+                <span class="price-note">Комиссия 0% для покупателя</span>
+              </div>
+            </article>
+
+            <article class="catalog-item">
+              <div>
+                <h3 class="catalog-title">Покупка и продажа на вторичном рынке</h3>
+                <p class="catalog-desc">
+                  Все операции с квартирами и комнатами в Санкт-Петербурге и Ленинградской области: оценка, подготовка объекта, переговоры, организация безопасных расчётов и регистрации права собственности.
+                </p>
+              </div>
+              <div class="catalog-price">
+                <span class="price-main">По договору</span>
+                <span class="price-note">Фиксируется до начала работ</span>
+              </div>
+            </article>
+
+            <article class="catalog-item">
+              <div>
+                <h3 class="catalog-title">Полное юридическое сопровождение сделок</h3>
+                <p class="catalog-desc">
+                  Проверка истории переходов права, собственников, обременений, банкротства и рисков оспаривания. Подготовка договоров и контроль всех этапов сделки любой сложности.
+                </p>
+              </div>
+              <div class="catalog-price">
+                <span class="price-main">По договору</span>
+                <span class="price-note">Зависит от объёма проверки</span>
+              </div>
+            </article>
+
+            <article class="catalog-item">
+              <div>
+                <h3 class="catalog-title">Расселение коммунальных квартир и сложные цепочки</h3>
+                <p class="catalog-desc">
+                  Организация альтернативных сделок с несколькими участниками, нотариальное оформление, согласование условий, аккредитивов и сроков переезда.
+                </p>
+              </div>
+              <div class="catalog-price">
+                <span class="price-main">По договору</span>
+                <span class="price-note">По согласованию сторон</span>
+              </div>
+            </article>
+
+            <article class="catalog-item">
+              <div>
+                <h3 class="catalog-title">Сделки с ипотекой, субсидиями и жилищными сертификатами</h3>
+                <p class="catalog-desc">
+                  Сопровождение сделок с ипотечным кредитом, материнским капиталом, городскими и федеральными субсидиями, военной ипотекой и сертификатами, включая согласование с банками и опекой.
+                </p>
+              </div>
+              <div class="catalog-price">
+                <span class="price-main">По договору</span>
+                <span class="price-note">После разбора документов</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="pricing-footnote">
+            <strong>Порядок формирования стоимости:</strong> подбор новостроек — <strong>0 ₽</strong>. Стоимость консультации, юридического сопровождения и сделок на вторичном рынке согласовывается до старта и закрепляется в договоре без скрытых доплат.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ПОРЯДОК РАБОТЫ И ОПЛАТЫ (54-ФЗ)
+         ====================================================================== -->
+    <section class="editorial-section" id="payment">
+      <div class="container editorial-grid">
+        <div class="section-rail">
+          <h2 class="section-title">Порядок работы и оплаты</h2>
+          <p class="section-intro">
+            Официальные расчёты через ИП Сухович И.В. с применением облачной онлайн-кассы в соответствии с 54-ФЗ.
+          </p>
+        </div>
+
+        <div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num tabular">01</span>
+              <div>
+                <h3 class="step-title">Консультация и оценка задачи</h3>
+                <p class="step-text">
+                  Разбираем ситуацию и исходные документы, намечаем план сделки, сроки и точную стоимость услуг.
+                </p>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-num tabular">02</span>
+              <div>
+                <h3 class="step-title">Заключение договора</h3>
+                <p class="step-text">
+                  Подписываем договор оказания услуг с ИП, где зафиксированы перечень работ, сроки и итоговая сумма.
+                </p>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-num tabular">03</span>
+              <div>
+                <h3 class="step-title">Оплата услуг</h3>
+                <p class="step-text">
+                  Безналичным переводом на расчётный счёт ИП, по Системе быстрых платежей (СБП) или по выставленному счёту — для физических и юридических лиц.
+                </p>
+              </div>
+            </li>
+
+            <li class="step">
+              <span class="step-num tabular">04</span>
+              <div>
+                <h3 class="step-title">Электронный чек (54-ФЗ)</h3>
+                <p class="step-text">
+                  После поступления оплаты облачная онлайн-касса формирует официальный фискальный чек и направляет его на ваш email или номер телефона.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="payment-notes">
+            <div class="payment-note">
+              <div class="payment-note-title">СБП и перевод</div>
+              <p class="payment-note-text">Оплата через Систему быстрых платежей или переводом по банковским реквизитам ИП.</p>
+            </div>
+            <div class="payment-note">
+              <div class="payment-note-title">Оплата по счёту</div>
+              <p class="payment-note-text">Выставление счёта на оплату для физических лиц, организаций и ИП.</p>
+            </div>
+            <div class="payment-note">
+              <div class="payment-note-title">Возврат средств</div>
+              <p class="payment-note-text">Расторжение договора и возврат выполняются по ГК РФ и оферте на реквизиты плательщика.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         КОНТАКТЫ И РЕКВИЗИТЫ
+         ====================================================================== -->
+    <section class="editorial-section" id="contacts">
+      <div class="container editorial-grid">
+        <div class="section-rail">
+          <h2 class="section-title">Контакты и реквизиты</h2>
+          <p class="section-intro">
+            Свяжитесь по телефону, электронной почте или в мессенджере для предварительной консультации.
+          </p>
+
+          <div class="contacts-direct">
+            <div class="contact-group">
+              <span class="contact-label">Телефон и MAX</span>
+              <a href="tel:+79219647655" class="contact-value tabular">+7 (921) 964-76-55</a>
+            </div>
+
+            <div class="contact-group">
+              <span class="contact-label">Email (документы и чеки 54-ФЗ)</span>
+              <a href="mailto:irvis-ned@mail.ru" class="contact-value">irvis-ned@mail.ru</a>
+            </div>
+
+            <div class="contact-group">
+              <span class="contact-label">Регион</span>
+              <span class="contact-value">Санкт-Петербург и ЛО</span>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://m.vk.ru/id33004270" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">Написать в VK</a>
+              <a href="https://web.max.ru/382099096" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Написать в MAX</a>
+            </div>
+
+            <p class="contact-consent-note">
+              Обращаясь по телефону, электронной почте или в мессенджерах, вы подтверждаете согласие с
+              <button type="button" class="inline-legal-btn" data-modal-open="modal-privacy">Политикой обработки ПД (152-ФЗ)</button>
+              и условиями
+              <button type="button" class="inline-legal-btn" data-modal-open="modal-offer">Публичной оферты</button>.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="req-header">
+            <h3 class="req-heading">Реквизиты ИП</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="copyAllBtn">
+              <span id="copyAllLabel">Скопировать реквизиты</span>
+            </button>
+          </div>
+
+          <div class="req-list" role="list">
+            <button type="button" class="req-row" data-copy="ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ СУХОВИЧ ИРИНА ВИКТОРОВНА" role="listitem">
+              <span class="req-key">Наименование</span>
+              <span class="req-val">ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ СУХОВИЧ ИРИНА ВИКТОРОВНА</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="861202644095" role="listitem">
+              <span class="req-key">ИНН</span>
+              <span class="req-val tabular">861202644095</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="319784700319588" role="listitem">
+              <span class="req-key">ОГРНИП</span>
+              <span class="req-val tabular">319784700319588</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="40802810855000067271" role="listitem">
+              <span class="req-key">Расчётный счёт</span>
+              <span class="req-val tabular">40802810855000067271</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="СЕВЕРО-ЗАПАДНЫЙ БАНК ПАО СБЕРБАНК" role="listitem">
+              <span class="req-key">Банк</span>
+              <span class="req-val">СЕВЕРО-ЗАПАДНЫЙ БАНК ПАО СБЕРБАНК</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="044030653" role="listitem">
+              <span class="req-key">БИК банка</span>
+              <span class="req-val tabular">044030653</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="30101810500000000653" role="listitem">
+              <span class="req-key">Корсчёт</span>
+              <span class="req-val tabular">30101810500000000653</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="7707083893" role="listitem">
+              <span class="req-key">ИНН банка</span>
+              <span class="req-val tabular">7707083893</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+            <button type="button" class="req-row" data-copy="784243001" role="listitem">
+              <span class="req-key">КПП банка</span>
+              <span class="req-val tabular">784243001</span>
+              <span class="req-hint">Копировать</span>
+            </button>
+          </div>
+
+          <p class="req-footnote">Нажмите на любую строку, чтобы скопировать отдельное поле.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       ПОДВАЛ
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-legal">
+        <strong>ИП Сухович Ирина Викторовна</strong>
+        <span class="tabular">ИНН 861202644095 • ОГРНИП 319784700319588 • Санкт-Петербург и ЛО</span>
+      </div>
+
+      <div class="footer-docs">
+        <button type="button" class="doc-link" data-modal-open="modal-offer">
+          Договор публичной оферты
+        </button>
+        <button type="button" class="doc-link" data-modal-open="modal-privacy">
+          Политика конфиденциальности (152-ФЗ)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       МОДАЛЬНОЕ ОКНО 1: ДОГОВОР ПУБЛИЧНОЙ ОФЕРТЫ
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-offer" role="dialog" aria-modal="true" aria-labelledby="offer-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="offer-title">
+          Договор публичной оферты на оказание риелторских и консультационных услуг
+        </h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Настоящий документ является официальным предложением (публичной офертой в соответствии со ст. 435 и ч. 2 ст. 437 ГК РФ) Индивидуального предпринимателя Сухович Ирины Викторовны (далее — «Исполнитель») любому дееспособному физическому или юридическому лицу (далее — «Заказчик») заключить договор возмездного оказания риелторских и консультационных услуг в сфере недвижимости на следующих условиях.
+        </p>
+
+        <h3>1. Предмет договора</h3>
+        <p>
+          1.1. Исполнитель обязуется оказать Заказчику услуги по операциям с недвижимостью на территории Санкт-Петербурга и Ленинградской области, а Заказчик обязуется принять и оплатить их в согласованном размере и порядке.
+        </p>
+        <p>1.2. Перечень услуг включает:</p>
+        <ul>
+          <li>консультации по покупке, продаже, обмену и юридическому оформлению недвижимости;</li>
+          <li>подбор, продажу и сопровождение сделок на вторичном рынке;</li>
+          <li>полное юридическое сопровождение сделок и проверку документов;</li>
+          <li>расселение коммунальных квартир и организацию альтернативных сделок (цепочек);</li>
+          <li>сопровождение сделок с ипотекой, субсидиями, материнским капиталом и жилищными сертификатами;</li>
+          <li>подбор квартир от застройщиков СПб и ЛО (для Заказчика оказывается без комиссии — 0 рублей).</li>
+        </ul>
+
+        <h3>2. Порядок заключения договора</h3>
+        <p>
+          2.1. Объём, сроки и стоимость услуг определяются после первичной консультации и фиксируются в индивидуальном договоре, счёте на оплату или письменном согласовании сторон.
+        </p>
+        <p>
+          2.2. Акцептом оферты (ст. 438 ГК РФ) признаётся подписание договора и/или оплата услуг Исполнителя.
+        </p>
+
+        <h3>3. Стоимость, оплата и выдача чеков (54-ФЗ)</h3>
+        <p>
+          3.1. Подбор квартир у застройщиков Санкт-Петербурга и Ленинградской области для Заказчика бесплатен (0 рублей).
+        </p>
+        <p>
+          3.2. Стоимость консультаций, сопровождения и сделок на вторичном рынке фиксируется в договоре до начала работ по согласованию сторон.
+        </p>
+        <p>
+          3.3. Оплата производится в рублях РФ безналичным переводом на расчётный счёт ИП, через Систему быстрых платежей (СБП) или по выставленному счёту (для физических лиц, юридических лиц и индивидуальных предпринимателей).
+        </p>
+        <p>
+          3.4. В соответствии с Федеральным законом от 22.05.2003 № 54-ФЗ при расчётах с физическими лицами Исполнитель формирует электронный кассовый чек через облачную онлайн-кассу и направляет его на email или номер телефона Заказчика.
+        </p>
+
+        <h3>4. Расторжение и возврат денежных средств</h3>
+        <p>
+          4.1. Заказчик вправе отказаться от исполнения договора в любое время при условии оплаты фактически оказанной части услуг и подтверждённых расходов Исполнителя (ст. 782 ГК РФ, ст. 32 Закона «О защите прав потребителей»).
+        </p>
+        <p>
+          4.2. Возврат средств за неоказанные услуги производится по письменному заявлению Заказчика в течение 10 календарных дней на те же реквизиты, с которых поступила оплата.
+        </p>
+
+        <h3>5. Реквизиты Исполнителя</h3>
+        <div class="modal-req tabular">
+          ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ СУХОВИЧ ИРИНА ВИКТОРОВНА<br>
+          ИНН: 861202644095 • ОГРНИП: 319784700319588<br>
+          Расчётный счёт: 40802810855000067271<br>
+          Банк: СЕВЕРО-ЗАПАДНЫЙ БАНК ПАО СБЕРБАНК<br>
+          БИК: 044030653 • Корсчёт: 30101810500000000653<br>
+          ИНН банка: 7707083893 • КПП банка: 784243001
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-dark btn-sm" data-modal-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       МОДАЛЬНОЕ ОКНО 2: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (152-ФЗ)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="privacy-title">
+          Политика конфиденциальности и обработки персональных данных (152-ФЗ)
+        </h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Настоящая Политика составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и защиты персональных данных, предоставляемых пользователями Индивидуальному предпринимателю Сухович Ирине Викторовне (далее — «Оператор»).
+        </p>
+
+        <h3>1. Оператор персональных данных</h3>
+        <div class="modal-req tabular">
+          ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ СУХОВИЧ ИРИНА ВИКТОРОВНА<br>
+          ИНН: 861202644095 • ОГРНИП: 319784700319588<br>
+          Email для обращений: irvis-ned@mail.ru
+        </div>
+
+        <h3>2. Какие данные обрабатываются</h3>
+        <ul>
+          <li>фамилия, имя, отчество;</li>
+          <li>контактный номер телефона;</li>
+          <li>адрес электронной почты (в том числе для отправки электронных чеков по 54-ФЗ);</li>
+          <li>сведения, переданные клиентом при обращении и заключении договора оказания услуг;</li>
+          <li>обезличенные технические данные и файлы cookie, необходимые для корректной работы сайта.</li>
+        </ul>
+
+        <h3>3. Цели обработки</h3>
+        <ul>
+          <li>консультирование по вопросам операций с недвижимостью;</li>
+          <li>подготовка, заключение и исполнение договоров оказания услуг;</li>
+          <li>проведение безналичных расчётов и направление фискальных чеков по 54-ФЗ через ОФД;</li>
+          <li>соблюдение требований налогового и гражданского законодательства РФ.</li>
+        </ul>
+
+        <h3>4. Хранение и права субъекта данных</h3>
+        <p>
+          4.1. Персональные данные не передаются третьим лицам, за исключением случаев, прямо предусмотренных законом (в частности, оператору фискальных данных для формирования чека).
+        </p>
+        <p>
+          4.2. Клиент вправе в любой момент запросить сведения об обработке своих данных, потребовать их уточнения или удаления, а также отозвать согласие, направив обращение на электронную почту Оператора.
+        </p>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-dark btn-sm" data-modal-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Плашка согласия на обработку ПД и cookie (152-ФЗ) -->
+  <div class="consent-banner" id="consentBanner" role="region" aria-label="Уведомление об обработке персональных данных">
+    <div class="container consent-inner">
+      <p class="consent-text">
+        Продолжая пользоваться сайтом и обращаясь за консультацией, вы соглашаетесь на обработку персональных данных и использование технических файлов cookie в соответствии с
+        <button type="button" class="consent-link" data-modal-open="modal-privacy">Политикой конфиденциальности (152-ФЗ)</button>
+        и условиями
+        <button type="button" class="consent-link" data-modal-open="modal-offer">Публичной оферты</button>.
+      </p>
+      <button type="button" class="consent-accept" id="consentAcceptBtn">Принять</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Мобильное меню */
+      const burger = document.getElementById('burgerBtn');
+      const drawer = document.getElementById('mobileDrawer');
+
+      if (burger && drawer) {
+        burger.addEventListener('click', function () {
+          const open = drawer.classList.toggle('is-open');
+          burger.setAttribute('aria-expanded', String(open));
+        });
+
+        drawer.querySelectorAll('.mobile-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            burger.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* Уведомление */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2500);
+      }
+
+      /* Копирование в буфер */
+      function copyText(text, done) {
+        function fallback() {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      /* Все реквизиты */
+      const copyAllBtn = document.getElementById('copyAllBtn');
+      const copyAllLabel = document.getElementById('copyAllLabel');
+
+      const allRequisites = [
+        'Наименование: ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ СУХОВИЧ ИРИНА ВИКТОРОВНА',
+        'ИНН: 861202644095',
+        'ОГРНИП: 319784700319588',
+        'Расчётный счёт: 40802810855000067271',
+        'Банк: СЕВЕРО-ЗАПАДНЫЙ БАНК ПАО СБЕРБАНК',
+        'БИК банка: 044030653',
+        'Корсчёт: 30101810500000000653',
+        'ИНН банка: 7707083893',
+        'КПП банка: 784243001'
+      ].join('\n');
+
+      if (copyAllBtn) {
+        let timer = null;
+        copyAllBtn.addEventListener('click', function () {
+          copyText(allRequisites, function () {
+            copyAllLabel.textContent = 'Скопировано';
+            showToast('Полные реквизиты ИП Сухович И.В. скопированы');
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              copyAllLabel.textContent = 'Скопировать реквизиты';
+            }, 2800);
+          });
+        });
+      }
+
+      /* Отдельная строка реквизитов */
+      document.querySelectorAll('.req-row[data-copy]').forEach(function (row) {
+        row.addEventListener('click', function () {
+          const val = row.getAttribute('data-copy');
+          const key = row.querySelector('.req-key').textContent;
+          const hint = row.querySelector('.req-hint');
+
+          copyText(val, function () {
+            row.classList.add('is-copied');
+            if (hint) hint.textContent = 'Скопировано';
+            showToast(key + ' скопировано');
+            setTimeout(function () {
+              row.classList.remove('is-copied');
+              if (hint) hint.textContent = 'Копировать';
+            }, 1800);
+          });
+        });
+      });
+
+      /* Модальные окна */
+      let activeModal = null;
+      let prevFocus = null;
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        prevFocus = document.activeElement;
+        activeModal = el;
+        el.classList.add('is-open');
+        el.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        const closeBtn = el.querySelector('[data-modal-close]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal() {
+        if (!activeModal) return;
+        activeModal.classList.remove('is-open');
+        activeModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        activeModal = null;
+        if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+      }
+
+      document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-modal-open'));
+        });
+      });
+
+      document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+        btn.addEventListener('click', closeModal);
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
+        bg.addEventListener('click', function (e) {
+          if (e.target === bg) closeModal();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && activeModal) closeModal();
+      });
+
+      /* Плашка согласия 152-ФЗ */
+      const consentBanner = document.getElementById('consentBanner');
+      const consentAcceptBtn = document.getElementById('consentAcceptBtn');
+      const consentKey = 'sukhovich_pd_consent_v1';
+
+      if (consentBanner && consentAcceptBtn) {
+        let accepted = false;
+        try {
+          accepted = localStorage.getItem(consentKey) === 'accepted';
+        } catch (e) {
+          accepted = false;
+        }
+
+        if (!accepted) {
+          consentBanner.classList.add('is-visible');
+        }
+
+        consentAcceptBtn.addEventListener('click', function () {
+          try {
+            localStorage.setItem(consentKey, 'accepted');
+          } catch (e) {}
+          consentBanner.classList.remove('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
