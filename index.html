@@ -505,95 +505,144 @@
     }
 
     /* ==========================================================================
-       УСЛУГИ И УСЛОВИЯ (ОТКРЫТЫЙ РЕЕСТР)
+       УСЛУГИ И УСЛОВИЯ (ТЕЗИСНЫЙ АККОРДЕОН СО СТРЕЛОЧКОЙ)
        ========================================================================== */
     .catalog {
       display: flex;
       flex-direction: column;
+      border-top: 1px solid var(--rule);
     }
 
-    .catalog-item {
-      padding: 28px 0;
+    .service-acc {
       border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      transition: background-color 160ms var(--ease);
     }
 
-    @media (min-width: 680px) {
-      .catalog-item {
-        grid-template-columns: minmax(0, 1fr) 190px;
-        gap: 36px;
-        align-items: baseline;
-      }
-    }
-
-    .catalog-item--featured {
+    .service-acc--featured {
       background-color: var(--paper-alt);
       border: 1px solid var(--rule);
       border-left: 3px solid var(--bronze);
-      padding: 28px 32px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 767px) {
-      .catalog-item--featured {
-        padding: 24px 20px;
+    .service-trigger {
+      width: 100%;
+      padding: 22px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto 32px;
+      gap: 16px 24px;
+      align-items: center;
+      text-align: left;
+      transition: background-color 160ms var(--ease);
+    }
+
+    .service-acc:not(.service-acc--featured) .service-trigger {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .service-trigger:hover .catalog-title {
+      color: var(--bronze);
+    }
+
+    @media (max-width: 640px) {
+      .service-trigger {
+        grid-template-columns: minmax(0, 1fr) 28px;
+        gap: 6px 12px;
+        padding: 18px 16px;
+      }
+
+      .service-price-inline {
+        grid-column: 1 / 2;
+      }
+
+      .service-chevron {
+        grid-column: 2 / 3;
+        grid-row: 1 / 3;
+        align-self: center;
       }
     }
 
     .catalog-title {
       font-family: var(--serif);
-      font-size: 28px;
+      font-size: clamp(22px, 2.2vw, 28px);
       font-weight: 500;
       line-height: 1.18;
       color: var(--ink);
-      margin-bottom: 10px;
+      transition: color 160ms var(--ease);
     }
 
-    .catalog-desc {
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      max-width: 56ch;
-    }
-
-    .catalog-price {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    @media (min-width: 680px) {
-      .catalog-price {
-        text-align: right;
-      }
-    }
-
-    .price-main {
+    .service-price-inline {
       font-family: var(--serif);
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+
+    .service-price-inline--free {
+      font-size: 30px;
+    }
+
+    .service-chevron {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      transition: transform 220ms var(--ease), color 160ms var(--ease);
+    }
+
+    .service-acc.is-open .service-chevron {
+      transform: rotate(180deg);
       color: var(--bronze);
     }
 
-    .price-main--free {
-      font-size: 36px;
+    .service-panel {
+      display: none;
+      padding: 0 16px 24px;
     }
 
-    .price-note {
-      font-size: 14px;
-      line-height: 1.45;
+    .service-acc:not(.service-acc--featured) .service-panel {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .service-acc.is-open .service-panel {
+      display: block;
+    }
+
+    .service-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 64ch;
+      padding-top: 4px;
+    }
+
+    .service-bullets li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 16px;
+      line-height: 1.55;
       color: var(--ink-soft);
+    }
+
+    .service-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--bronze);
     }
 
     .pricing-footnote {
       margin-top: 24px;
       font-size: 15px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--ink-soft);
-      max-width: 62ch;
+      max-width: 66ch;
     }
 
     .pricing-footnote strong {
@@ -1168,7 +1217,7 @@
             </h1>
 
             <p class="hero-lead">
-              Покупка и продажа на вторичном рынке, бесплатный подбор квартир от надёжных застройщиков, расселение коммунальных квартир, сделки с ипотекой, субсидиями и полное юридическое сопровождение. Работаю лично по официальному договору с выдачей электронного чека.
+              Вторичный рынок, новостройки без комиссии, расселение, ипотека и юридическое сопровождение. Лично, по договору ИП с электронным чеком 54-ФЗ.
             </p>
 
             <div class="hero-actions">
@@ -1224,75 +1273,105 @@
         </div>
 
         <div class="catalog">
-            <article class="catalog-item catalog-item--featured">
-              <div>
-                <h3 class="catalog-title">Подбор квартир от надёжных застройщиков СПб и ЛО</h3>
-                <p class="catalog-desc">
-                  Выбор жилых комплексов, планировок, сроков сдачи и условий покупки. Бронирование, проверка ДДУ и сопровождение сделки. Услуги оплачивает застройщик — стоимость квартиры полностью совпадает с его официальным прайсом.
-                </p>
-              </div>
-              <div class="catalog-price">
-                <span class="price-main price-main--free tabular">0 ₽</span>
-                <span class="price-note">Комиссия 0% для покупателя</span>
-              </div>
-            </article>
-
-            <article class="catalog-item">
-              <div>
-                <h3 class="catalog-title">Покупка и продажа на вторичном рынке</h3>
-                <p class="catalog-desc">
-                  Все операции с квартирами и комнатами в Санкт-Петербурге и Ленинградской области: оценка, подготовка объекта, переговоры, организация безопасных расчётов и регистрации права собственности.
-                </p>
-              </div>
-              <div class="catalog-price">
-                <span class="price-main">По договору</span>
-                <span class="price-note">Фиксируется до начала работ</span>
-              </div>
-            </article>
-
-            <article class="catalog-item">
-              <div>
-                <h3 class="catalog-title">Полное юридическое сопровождение сделок</h3>
-                <p class="catalog-desc">
-                  Проверка истории переходов права, собственников, обременений, банкротства и рисков оспаривания. Подготовка договоров и контроль всех этапов сделки любой сложности.
-                </p>
-              </div>
-              <div class="catalog-price">
-                <span class="price-main">По договору</span>
-                <span class="price-note">Зависит от объёма проверки</span>
-              </div>
-            </article>
-
-            <article class="catalog-item">
-              <div>
-                <h3 class="catalog-title">Расселение коммунальных квартир и сложные цепочки</h3>
-                <p class="catalog-desc">
-                  Организация альтернативных сделок с несколькими участниками, нотариальное оформление, согласование условий, аккредитивов и сроков переезда.
-                </p>
-              </div>
-              <div class="catalog-price">
-                <span class="price-main">По договору</span>
-                <span class="price-note">По согласованию сторон</span>
-              </div>
-            </article>
-
-            <article class="catalog-item">
-              <div>
-                <h3 class="catalog-title">Сделки с ипотекой, субсидиями и жилищными сертификатами</h3>
-                <p class="catalog-desc">
-                  Сопровождение сделок с ипотечным кредитом, материнским капиталом, городскими и федеральными субсидиями, военной ипотекой и сертификатами, включая согласование с банками и опекой.
-                </p>
-              </div>
-              <div class="catalog-price">
-                <span class="price-main">По договору</span>
-                <span class="price-note">После разбора документов</span>
-              </div>
-            </article>
+          <div class="service-acc service-acc--featured">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="catalog-title">Подбор квартир от надёжных застройщиков СПб и ЛО</span>
+              <span class="service-price-inline service-price-inline--free tabular">0 ₽</span>
+              <span class="service-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <ul class="service-bullets">
+                <li>Сравнение ЖК, планировок, сроков сдачи и надёжности застройщиков.</li>
+                <li>Бронирование, проверка ДДУ и сопровождение подписания сделки.</li>
+                <li>Комиссия 0% — услуги оплачивает застройщик, цена равна официальному прайсу.</li>
+              </ul>
+            </div>
           </div>
 
-          <p class="pricing-footnote">
-            <strong>Порядок формирования стоимости:</strong> подбор новостроек — <strong>0 ₽</strong>. Стоимость консультации, юридического сопровождения и сделок на вторичном рынке согласовывается до старта и закрепляется в договоре без скрытых доплат.
-          </p>
+          <div class="service-acc">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="catalog-title">Покупка и продажа на вторичном рынке</span>
+              <span class="service-price-inline">По договору</span>
+              <span class="service-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <ul class="service-bullets">
+                <li>Оценка, подготовка квартиры к продаже или подбор объекта под ваш запрос.</li>
+                <li>Переговоры, безопасные взаиморасчёты и регистрация права собственности.</li>
+                <li>Стоимость фиксируется в договоре до начала работ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-acc">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="catalog-title">Полное юридическое сопровождение сделок</span>
+              <span class="service-price-inline">По договору</span>
+              <span class="service-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <ul class="service-bullets">
+                <li>Проверка истории переходов права, собственников, обременений и банкротства.</li>
+                <li>Подготовка договоров и контроль сделки любой сложности.</li>
+                <li>Стоимость зависит от объёма проверки и фиксируется до старта.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-acc">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="catalog-title">Расселение коммунальных квартир и сложные цепочки</span>
+              <span class="service-price-inline">По договору</span>
+              <span class="service-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <ul class="service-bullets">
+                <li>Организация многоступенчатых альтернативных сделок с несколькими участниками.</li>
+                <li>Нотариальное оформление, синхронизация аккредитивов и сроков.</li>
+                <li>Вознаграждение закрепляется в договоре по согласованию сторон.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-acc">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="catalog-title">Сделки с ипотекой, субсидиями и сертификатами</span>
+              <span class="service-price-inline">По договору</span>
+              <span class="service-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <ul class="service-bullets">
+                <li>Ипотека, материнский капитал, городские и федеральные субсидии, военная ипотека.</li>
+                <li>Согласование сделки с банками и органами опеки.</li>
+                <li>Стоимость определяется после разбора документов и фиксируется в договоре.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="pricing-footnote">
+          Нажмите на любую услугу, чтобы раскрыть подробности. <strong>Подбор новостроек — 0 ₽</strong>; остальные услуги — <strong>по договору</strong> до начала работ.
+        </p>
       </div>
     </section>
 
@@ -1318,7 +1397,7 @@
               <div>
                 <h3 class="step-title">Консультация и оценка задачи</h3>
                 <p class="step-text">
-                  Разбираем ситуацию и исходные документы, намечаем план сделки, сроки и точную стоимость услуг.
+                  Разбор документов, план сделки и точная стоимость.
                 </p>
               </div>
             </li>
@@ -1328,7 +1407,7 @@
               <div>
                 <h3 class="step-title">Заключение договора</h3>
                 <p class="step-text">
-                  Подписываем договор оказания услуг с ИП, где зафиксированы перечень работ, сроки и итоговая сумма.
+                  Официальный договор с ИП: перечень работ, сроки и сумма.
                 </p>
               </div>
             </li>
@@ -1338,7 +1417,7 @@
               <div>
                 <h3 class="step-title">Оплата услуг</h3>
                 <p class="step-text">
-                  Безналичным переводом на расчётный счёт ИП, по Системе быстрых платежей (СБП) или по выставленному счёту — для физических и юридических лиц.
+                  Переводом на р/с ИП, по СБП или по счёту (для физлиц и юрлиц).
                 </p>
               </div>
             </li>
@@ -1348,7 +1427,7 @@
               <div>
                 <h3 class="step-title">Электронный чек (54-ФЗ)</h3>
                 <p class="step-text">
-                  После поступления оплаты облачная онлайн-касса формирует официальный фискальный чек и направляет его на ваш email или номер телефона.
+                  Облачная касса отправляет фискальный чек на ваш email или телефон.
                 </p>
               </div>
             </li>
@@ -1682,6 +1761,17 @@
           });
         });
       }
+
+      /* Раскрывающиеся услуги (аккордеон) */
+      document.querySelectorAll('.service-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.service-acc');
+          if (!item) return;
+          const willOpen = !item.classList.contains('is-open');
+          item.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
 
       /* Уведомление */
       const toastEl = document.getElementById('toast');
