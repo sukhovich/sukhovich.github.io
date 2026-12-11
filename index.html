@@ -312,23 +312,31 @@
     .hero-copy {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 20px;
     }
 
     .hero-author {
       font-size: 15px;
+      line-height: 1.5;
       color: var(--bronze);
       font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .hero-title {
       font-family: var(--serif);
       font-size: clamp(38px, 4.2vw, 56px);
       font-weight: 500;
-      line-height: 1.06;
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
-      max-width: 20ch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .hero-tagline {
@@ -337,20 +345,14 @@
       font-weight: 500;
       line-height: 1.28;
       color: var(--bronze);
-      max-width: 36ch;
-    }
-
-    .hero-lead {
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink-soft);
-      max-width: 54ch;
+      max-width: 34ch;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       padding-top: 4px;
     }
@@ -359,6 +361,7 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -1219,10 +1222,14 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="hero-author">Эксперт по недвижимости • Санкт-Петербург и ЛО</div>
+            <div class="hero-author">
+              <span>Эксперт по недвижимости</span>
+              <span>Санкт-Петербург и Ленинградская область</span>
+            </div>
 
             <h1 class="hero-title">
-              Сухович Ирина Викторовна
+              <span>Сухович</span>
+              <span>Ирина Викторовна</span>
             </h1>
 
             <p class="hero-tagline">
@@ -1244,7 +1251,7 @@
             </div>
             <figcaption class="hero-caption">
               <span>Ирина Викторовна Сухович</span>
-              <span>Санкт-Петербург и ЛО</span>
+              <span>Санкт-Петербург и Ленинградская область</span>
             </figcaption>
           </figure>
         </div>
@@ -1459,7 +1466,7 @@
 
             <div class="contact-group">
               <span class="contact-label">Регион</span>
-              <span class="contact-value">Санкт-Петербург и ЛО</span>
+              <span class="contact-value">Санкт-Петербург и Ленинградская область</span>
             </div>
 
             <div class="contact-actions">
